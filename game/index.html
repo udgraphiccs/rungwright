@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNGWRIGHT — climb from word to word</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f5c542'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' font-family='Georgia' font-weight='bold' fill='%23241a0d'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>RUNGWRIGHT</h1>
+    <p class="tagline">Climb from word to word — one rung at a time. Change a letter, swap neighbours, stretch the word.</p>
+  </div>
+  <div class="header-actions">
+    <button id="howtoBtn" type="button">How to play</button>
+    <button id="muteBtn" type="button">Sound: on</button>
+  </div>
+</header>
+
+<main>
+  <aside id="rail" aria-label="Campaign climbs"></aside>
+
+  <section id="forge" aria-label="The forge">
+    <p id="levelKicker"></p>
+    <h2 id="targetBanner"></h2>
+    <p id="levelTeach"></p>
+
+    <div id="hud"></div>
+
+    <div id="ladder" aria-label="Your ladder of rungs"></div>
+
+    <div class="candidate-wrap">
+      <div>
+        <span class="candidate-label">Next rung</span>
+        <div id="candidateTiles"></div>
+      </div>
+      <div class="input-row">
+        <input id="rungInput" type="text" maxlength="6" autocomplete="off" spellcheck="false"
+               aria-label="Type the next rung word" placeholder="NEXT WORD">
+        <button id="forgeBtn" type="button">Forge rung</button>
+      </div>
+    </div>
+    <p id="preview" class="preview dim" role="status"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <div class="forge-actions">
+      <button id="hintBtn" type="button">Hint (−100 pts)</button>
+      <button id="undoBtn" type="button">Undo rung</button>
+      <button id="restartBtn" type="button">Restart climb</button>
+    </div>
+
+    <div id="pad" aria-label="Letter pad"></div>
+  </section>
+</main>
+
+<footer>RUNGWRIGHT · nine climbs · a 905-word wordbook · gold letters are home</footer>
+
+<div id="overlay" hidden>
+  <div class="overlay-card" role="dialog" aria-modal="true">
+    <div id="overlayBody"></div>
+    <div class="overlay-actions">
+      <button id="overlayPrimary" type="button">Start climbing</button>
+      <button id="overlayClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
