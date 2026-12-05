@@ -183,12 +183,13 @@ export function homeCount(word, target) {
 }
 
 // Score a finished climb. Par is the cheapest possible cost; every point
-// over par, every hint and every undo trims the forge's mark.
-export function scoreLevel({ cost, par, hints, undos }) {
+// over par, every hint and every undo trims the forge's mark, while a
+// hot forge (rungs that kept bringing letters home) adds its bonus.
+export function scoreLevel({ cost, par, hints, undos, heatBonus = 0 }) {
   const over = Math.max(0, cost - par);
-  const score = Math.max(100, 1000 - over * 80 - hints * 100 - undos * 25);
+  const score = Math.max(100, 1000 - over * 80 - hints * 100 - undos * 25 + heatBonus);
   const stars = cost <= par ? 3 : cost <= par + 2 ? 2 : 1;
-  return { score, stars, over };
+  return { score, stars, over, heatBonus };
 }
 
 export function wordbookWords() {

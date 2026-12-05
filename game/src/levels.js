@@ -1,7 +1,8 @@
-// levels.js — the nine climbs of the RUNGWRIGHT campaign, from a first
-// cat-to-dog stroll to the wordwright's own test: turn WORD into GAME.
-// `par` is the cheapest possible cost of the climb, verified against the
-// hint solver; `teach` is the one line shown when a climb begins.
+// levels.js — the twelve climbs of the RUNGWRIGHT campaign, from a
+// first cat-to-dog stroll to the wordwright's own test: turn WORD into
+// GAME. `par` is the cheapest possible cost of the climb, verified
+// against the hint solver over the full wordbook; `teach` is the one
+// line shown when a climb begins, and `blurb` flavours the rail.
 
 export const LEVELS = [
   {
@@ -28,7 +29,7 @@ export const LEVELS = [
     start: 'ANGEL',
     target: 'ANKLE',
     par: 3,
-    teach: 'New move: SWAP two neighbouring letters for cost 2. ANGEL hides ANGLE.',
+    teach: 'New tool: SWAP two neighbouring letters for cost 2. ANGEL hides ANGLE.',
     blurb: 'A swap can do in one rung what changes cannot.',
   },
   {
@@ -45,8 +46,8 @@ export const LEVELS = [
     title: 'Meltwater',
     start: 'ICE',
     target: 'FIRE',
-    par: 5,
-    teach: 'New moves: INSERT or DELETE one letter for cost 2. ICE can grow into RICE.',
+    par: 4,
+    teach: 'New tools: STRETCH or TRIM a letter for cost 2. ICE can grow into DICE.',
     blurb: 'Words can stretch and shrink now.',
   },
   {
@@ -78,6 +79,33 @@ export const LEVELS = [
   },
   {
     id: 9,
+    title: 'East to West',
+    start: 'EAST',
+    target: 'WEST',
+    par: 3,
+    teach: 'A short hop across the map — but every rung must still be a real word.',
+    blurb: 'Cross the compass in three.',
+  },
+  {
+    id: 10,
+    title: 'The Alchemist',
+    start: 'GOLD',
+    target: 'LEAD',
+    par: 4,
+    teach: 'Turn GOLD into LEAD, the alchemist way round: backwards, and cheaply.',
+    blurb: 'Transmute the metal, rung by rung.',
+  },
+  {
+    id: 11,
+    title: 'From Hand to Foot',
+    start: 'HAND',
+    target: 'FOOT',
+    par: 6,
+    teach: 'The long body climb. Heat helps: keep bringing letters home to stoke the forge.',
+    blurb: 'Six rungs from fingertip to toe.',
+  },
+  {
+    id: 12,
     title: "The Wordwright's Test",
     start: 'WORD',
     target: 'GAME',
@@ -92,3 +120,4 @@ export function levelById(id) {
 }
 
 export const MAX_STARS = LEVELS.length * 3;
+export const CAMPAIGN_TITLE = 'The Twelve Climbs';
